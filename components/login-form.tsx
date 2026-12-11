@@ -16,6 +16,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useEffect } from "react";
 
 export function LoginForm({
   className,
@@ -25,7 +27,35 @@ export function LoginForm({
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [rememberSession, setRememberSession] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    setRememberSession(
+      document.cookie
+        .split("; ")
+        .some((cookie) => cookie.startsWith("txirbil_remember_session=1")),
+    );
+  }, []);
+
+  const saveSessionPreference = () => {
+    const secure =
+      window.location.protocol === "https:" ? "; Secure" : "";
+
+    document.cookie =
+      "txirbil_remember_session=; Path=/; Max-Age=0; SameSite=Lax";
+    document.cookie =
+      "txirbil_session_only=; Path=/; Max-Age=0; SameSite=Lax";
+
+    if (rememberSession) {
+      document.cookie =
+        "txirbil_remember_session=1; Path=/; Max-Age=2592000; SameSite=Lax" +
+        secure;
+    } else {
+      document.cookie =
+        "txirbil_session_only=1; Path=/; SameSite=Lax" + secure;
+    }
+  };
 
   const handleLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -39,8 +69,10 @@ export function LoginForm({
         password,
       });
       if (error) throw error;
+      saveSessionPreference();
       // Update this route to redirect to an authenticated route. The user already has an active session.
       router.push("/protected");
+      router.refresh();
     } catch (error: unknown) {
       setError(
         error instanceof Error
@@ -93,6 +125,21 @@ export function LoginForm({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="remember-session"
+                  checked={rememberSession}
+                  onCheckedChange={(checked) =>
+                    setRememberSession(checked === true)
+                  }
+                />
+                <Label
+                  htmlFor="remember-session"
+                  className="cursor-pointer text-sm font-normal"
+                >
+                  Mantener la sesión iniciada
+                </Label>
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" className="h-11 w-full font-bold" disabled={isLoading}>
