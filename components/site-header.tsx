@@ -6,10 +6,16 @@ import { Suspense } from "react";
 
 export function SiteHeader() {
   return (
-    <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-      <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-        <Link href="/" className="font-semibold">
-          TXIRBIL <span className="text-muted-foreground">Planta 4.0</span>
+    <nav className="flex h-16 w-full justify-center border-b bg-background/95 backdrop-blur">
+      <div className="flex w-full max-w-6xl items-center justify-between px-5 text-sm md:px-8">
+        <Link href="/" className="flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-sm font-extrabold text-primary-foreground">
+            TX
+          </span>
+          <span className="leading-tight">
+            <strong className="block text-sm font-extrabold tracking-wide">TXIRBIL</strong>
+            <span className="text-xs font-medium text-muted-foreground">Planta 4.0</span>
+          </span>
         </Link>
         {!hasEnvVars ? (
           <EnvVarWarning />

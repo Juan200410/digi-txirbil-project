@@ -9,7 +9,7 @@ export default function ProtectedLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="min-h-screen flex flex-col items-center">
+    <main className="min-h-screen flex flex-col bg-background">
       <SiteHeader />
       <div className="flex-1 w-full max-w-5xl flex flex-col gap-10 p-5">
         {children}
