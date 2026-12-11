@@ -39,26 +39,18 @@ export function LoginForm({
   }, []);
 
   const saveSessionPreference = () => {
-    const secure =
-      window.location.protocol === "https:" ? "; Secure" : "";
-
     document.cookie =
       "txirbil_remember_session=; Path=/; Max-Age=0; SameSite=Lax";
-    document.cookie =
-      "txirbil_session_only=; Path=/; Max-Age=0; SameSite=Lax";
 
     if (rememberSession) {
       document.cookie =
-        "txirbil_remember_session=1; Path=/; Max-Age=2592000; SameSite=Lax" +
-        secure;
-    } else {
-      document.cookie =
-        "txirbil_session_only=1; Path=/; SameSite=Lax" + secure;
+        "txirbil_remember_session=1; Path=/; Max-Age=2592000; SameSite=Lax";
     }
   };
 
   const handleLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+    saveSessionPreference();
     const supabase = createClient();
     setIsLoading(true);
     setError(null);
@@ -69,7 +61,7 @@ export function LoginForm({
         password,
       });
       if (error) throw error;
-      saveSessionPreference();
+      setPassword("");
       // Update this route to redirect to an authenticated route. The user already has an active session.
       router.push("/protected");
       router.refresh();
@@ -95,13 +87,14 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
-          <form onSubmit={handleLogin}>
+          <form onSubmit={handleLogin} autoComplete="off">
             <div className="flex flex-col gap-5">
               <div className="grid gap-2">
                 <Label htmlFor="email">Correo electrónico</Label>
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="off"
                   placeholder="usuario@txirbil.com"
                   required
                   value={email}
@@ -121,6 +114,7 @@ export function LoginForm({
                 <Input
                   id="password"
                   type="password"
+                  autoComplete="off"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

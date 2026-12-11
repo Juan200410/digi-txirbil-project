@@ -47,31 +47,6 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
 
-  const hasSessionPreference =
-    request.cookies.has("txirbil_remember_session") ||
-    request.cookies.has("txirbil_session_only");
-  const isProtectedRoute =
-    request.nextUrl.pathname.startsWith("/protected");
-
-  if (isProtectedRoute && user && !hasSessionPreference) {
-    request.cookies.getAll().forEach((cookie) => {
-      if (cookie.name.startsWith("sb-")) {
-        supabaseResponse.cookies.set(cookie.name, "", {
-          path: "/",
-          maxAge: 0,
-        });
-      }
-    });
-
-    const url = request.nextUrl.clone();
-    url.pathname = "/auth/login";
-    const redirectResponse = NextResponse.redirect(url);
-    supabaseResponse.cookies.getAll().forEach((cookie) =>
-      redirectResponse.cookies.set(cookie),
-    );
-    return redirectResponse;
-  }
-
   if (
     request.nextUrl.pathname !== "/" &&
     !user &&

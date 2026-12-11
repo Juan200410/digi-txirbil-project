@@ -12,8 +12,6 @@ export function LogoutButton() {
     await supabase.auth.signOut();
     document.cookie =
       "txirbil_remember_session=; Path=/; Max-Age=0; SameSite=Lax";
-    document.cookie =
-      "txirbil_session_only=; Path=/; Max-Age=0; SameSite=Lax";
     router.push("/auth/login");
   };
 
