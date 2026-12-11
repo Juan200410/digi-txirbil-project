@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useState } from "react";
+import { Logo } from "@/components/Logo";
 
 export function ForgotPasswordForm({
   className,
@@ -40,62 +41,65 @@ export function ForgotPasswordForm({
       if (error) throw error;
       setSuccess(true);
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "An error occurred");
+      setError(
+        error instanceof Error
+          ? "No se ha podido enviar el correo de recuperación."
+          : "Ha ocurrido un error inesperado.",
+      );
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn("flex w-full max-w-sm flex-col gap-6", className)} {...props}>
+      <Logo />
       {success ? (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl">Check Your Email</CardTitle>
-            <CardDescription>Password reset instructions sent</CardDescription>
+        <Card className="shadow-none">
+          <CardHeader className="px-0 pt-0">
+            <CardTitle className="text-3xl font-extrabold">Revise su correo</CardTitle>
+            <CardDescription>Se han enviado las instrucciones de recuperación.</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-0">
             <p className="text-sm text-muted-foreground">
-              If you registered using your email and password, you will receive
-              a password reset email.
+              Si la cuenta existe, recibirá un correo con el enlace para restablecer la contraseña.
             </p>
           </CardContent>
         </Card>
       ) : (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl">Reset Your Password</CardTitle>
+        <Card className="shadow-none">
+          <CardHeader className="px-0 pt-0">
+            <CardTitle className="text-3xl font-extrabold">Restablecer contraseña</CardTitle>
             <CardDescription>
-              Type in your email and we&apos;ll send you a link to reset your
-              password
+              Indique su correo electrónico y le enviaremos un enlace de recuperación.
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="px-0">
             <form onSubmit={handleForgotPassword}>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-5">
                 <div className="grid gap-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email">Correo electrónico</Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="m@example.com"
+                    placeholder="usuario@txirbil.com"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 {error && <p className="text-sm text-red-500">{error}</p>}
-                <Button type="submit" className="w-full" disabled={isLoading}>
-                  {isLoading ? "Sending..." : "Send reset email"}
+                <Button type="submit" className="h-11 w-full font-bold" disabled={isLoading}>
+                  {isLoading ? "Enviando..." : "Enviar enlace"}
                 </Button>
               </div>
-              <div className="mt-4 text-center text-sm">
-                Already have an account?{" "}
+              <div className="mt-5 text-center text-sm text-muted-foreground">
+                ¿Ya tiene una cuenta?{" "}
                 <Link
                   href="/auth/login"
                   className="underline underline-offset-4"
                 >
-                  Login
+                  Iniciar sesión
                 </Link>
               </div>
             </form>

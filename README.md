@@ -11,8 +11,13 @@
 
 ---
 
-## 1. Qué es
-_En 3–4 líneas: qué problema de TXIRBIL resuelve tu plataforma y para quién._
+## 1. Descripción del proyecto
+
+TXIRBIL Planta 4.0 es la plataforma web corporativa e interna de **TXIRBIL Mecanizados S.L.**, una empresa ficticia dedicada al mecanizado de precisión industrial. La aplicación combina una portada pública con información corporativa y una zona privada protegida por autenticación para gestionar la producción y apoyar la toma de decisiones.
+
+Su objetivo es sustituir progresivamente la gestión en papel y Excel por una herramienta digital para consultar órdenes de fabricación, registrar partes e incidencias, revisar la calidad y utilizar analítica e inteligencia artificial. La plataforma está diseñada para dirección, calidad, operarios y clientes, con una interfaz responsive para ordenador y planta.
+
+**Stack tecnológico:** Next.js con App Router y TypeScript, React, Tailwind CSS y componentes shadcn/ui, Supabase para autenticación y datos, Recharts para gráficos, Vercel AI SDK y Google Gemini para funcionalidades de IA.
 
 ## 2. Funcionalidades
 _Marca lo que está terminado y añade capturas en `docs/capturas/`._
@@ -26,8 +31,49 @@ _Marca lo que está terminado y añade capturas en `docs/capturas/`._
 - [ ] Asistente «Pregunta a la planta»
 - [ ] Aviso legal, privacidad y cookies
 
-## 3. Arquitectura
-_Dibuja (puede ser una imagen) quién habla con quién: navegador, Vercel (Next.js), Supabase (base de datos + Auth) y Gemini (IA). Indica dónde están guardadas las claves._
+## 3. Arquitectura de la aplicación
+
+```mermaid
+flowchart LR
+    Usuario[Navegador] --> Publico[Zona pública]
+    Usuario --> Auth[Autenticación]
+
+    subgraph NextJS[Next.js / Vercel]
+        Publico["/ · Portada corporativa"]
+        Legal["/legal/aviso-legal · /legal/privacidad · /legal/cookies"]
+        Auth["/auth/login · /auth/sign-up · /auth/forgot-password"]
+        Privado["/protected · Órdenes · Planta · Calidad · Asistente"]
+    end
+
+    Auth --> SupabaseAuth[Supabase Auth]
+    Privado --> Proxy[Protección de rutas]
+    Proxy --> SupabaseAuth
+    Privado --> SupabaseData[(Supabase: datos y RLS)]
+    Privado --> Gemini[Google Gemini mediante Vercel AI SDK]
+
+    Publico --> Legal
+```
+
+### Esquema de rutas
+
+- **Zona pública**
+  - `/`: portada corporativa con identidad, sectores, capacidades y parque de máquinas.
+  - `/legal/aviso-legal`, `/legal/privacidad`, `/legal/cookies`: información legal.
+- **Autenticación**
+  - `/auth/login`: inicio de sesión.
+  - `/auth/sign-up`: creación de cuenta.
+  - `/auth/sign-up-success`: confirmación posterior al registro.
+  - `/auth/forgot-password`: solicitud de recuperación.
+  - `/auth/update-password`: establecimiento de la nueva contraseña.
+  - `/auth/error`: error de autenticación.
+- **Zona privada**
+  - `/protected`: panel de control.
+  - `/protected/ordenes`: órdenes de fabricación.
+  - `/protected/planta`: partes e incidencias.
+  - `/protected/calidad`: calidad e inspecciones.
+  - `/protected/asistente`: asistente de inteligencia artificial.
+
+Las claves privadas se almacenan en variables de entorno del servidor. Supabase gestiona la sesión y el acceso a datos mediante las políticas RLS.
 
 ## 4. Datos y analítica
 _Tablas usadas, KPI calculados y las 3 conclusiones de negocio más importantes que has descubierto._

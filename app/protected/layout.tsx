@@ -1,5 +1,4 @@
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { ProtectedNavigation } from "@/components/ProtectedNavigation";
 
 // Todo lo que esté dentro de /protected exige haber iniciado sesión
 // (lo controla proxy.ts + lib/supabase/proxy.ts).
@@ -9,12 +8,11 @@ export default function ProtectedLayout({
   children: React.ReactNode;
 }) {
   return (
-    <main className="min-h-screen flex flex-col bg-background">
-      <SiteHeader />
-      <div className="flex-1 w-full max-w-5xl flex flex-col gap-10 p-5">
-        {children}
+    <main className="min-h-screen bg-background md:flex">
+      <ProtectedNavigation />
+      <div className="min-w-0 flex-1 px-5 py-8 md:px-10 md:py-10 lg:px-12">
+        <div className="mx-auto w-full max-w-6xl">{children}</div>
       </div>
-      <SiteFooter />
     </main>
   );
 }

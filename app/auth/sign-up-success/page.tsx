@@ -5,23 +5,25 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Logo } from "@/components/Logo";
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
-      <div className="w-full max-w-sm">
+    <div className="industrial-grid flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+      <div className="flex w-full max-w-sm flex-col gap-6">
+        <Logo />
         <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                Thank you for signing up!
+          <Card className="shadow-none">
+            <CardHeader className="px-0 pt-0">
+              <CardTitle className="text-3xl font-extrabold">
+                Cuenta creada
               </CardTitle>
-              <CardDescription>Check your email to confirm</CardDescription>
+              <CardDescription>Revise su correo electrónico</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="px-0">
               <p className="text-sm text-muted-foreground">
-                You&apos;ve successfully signed up. Please check your email to
-                confirm your account before signing in.
+                La cuenta se ha creado correctamente. Confirme su correo antes
+                de iniciar sesión.
               </p>
             </CardContent>
           </Card>

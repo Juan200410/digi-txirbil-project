@@ -11,7 +11,7 @@ export default async function ProtectedPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="flex flex-col gap-6">
       <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-foreground">
         <InfoIcon className="h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
         Acceso autenticado · La información mostrada depende de su perfil.

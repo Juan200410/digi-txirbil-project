@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Logo } from "@/components/Logo";
 
 export function LoginForm({
   className,
@@ -41,7 +42,11 @@ export function LoginForm({
       // Update this route to redirect to an authenticated route. The user already has an active session.
       router.push("/protected");
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "An error occurred");
+      setError(
+        error instanceof Error
+          ? "No se ha podido iniciar sesión. Compruebe sus credenciales."
+          : "Ha ocurrido un error inesperado.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -49,11 +54,7 @@ export function LoginForm({
 
   return (
     <div className={cn("flex w-full max-w-sm flex-col gap-6", className)} {...props}>
-      <div className="lg:hidden">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-          TXIRBIL Mecanizados
-        </p>
-      </div>
+      <Logo />
       <Card className="industrial-shadow border-0 shadow-none">
         <CardHeader className="px-0 pt-0">
           <CardTitle className="text-3xl font-extrabold">Iniciar sesión</CardTitle>
