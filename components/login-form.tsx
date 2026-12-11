@@ -28,6 +28,7 @@ export function LoginForm({
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [rememberSession, setRememberSession] = useState(false);
+  const [allowPasswordManager, setAllowPasswordManager] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
@@ -61,7 +62,6 @@ export function LoginForm({
         password,
       });
       if (error) throw error;
-      setPassword("");
       // Update this route to redirect to an authenticated route. The user already has an active session.
       router.push("/protected");
       router.refresh();
@@ -87,14 +87,15 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent className="px-0">
-          <form onSubmit={handleLogin} autoComplete="off">
+          <form onSubmit={handleLogin}>
             <div className="flex flex-col gap-5">
               <div className="grid gap-2">
                 <Label htmlFor="email">Correo electrónico</Label>
                 <Input
                   id="email"
+                  name="email"
                   type="email"
-                  autoComplete="off"
+                  autoComplete="username"
                   placeholder="usuario@txirbil.com"
                   required
                   value={email}
@@ -113,8 +114,11 @@ export function LoginForm({
                 </div>
                 <Input
                   id="password"
+                  name="password"
                   type="password"
-                  autoComplete="off"
+                  autoComplete={
+                    allowPasswordManager ? "current-password" : "off"
+                  }
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -133,6 +137,21 @@ export function LoginForm({
                   className="cursor-pointer text-sm font-normal"
                 >
                   Mantener la sesión iniciada
+                </Label>
+              </div>
+              <div className="flex items-center gap-2">
+                <Checkbox
+                  id="allow-password-manager"
+                  checked={allowPasswordManager}
+                  onCheckedChange={(checked) =>
+                    setAllowPasswordManager(checked === true)
+                  }
+                />
+                <Label
+                  htmlFor="allow-password-manager"
+                  className="cursor-pointer text-sm font-normal"
+                >
+                  Permitir recordar mi contraseña en este navegador
                 </Label>
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
